@@ -108,8 +108,11 @@ test('panel identifies Magpie as its account source and offers add and remove en
   assert.match(script, /openPanel\('magpie'/)
   assert.match(script, /openPanel\('workbuddy-tasks'/)
   assert.doesNotMatch(script, /window\.open\(/)
-  // 移除账号：入口存在，暂为占位，不做本地删除。
+  // 移除账号必须接入后端，只有用户确认后才提交。
   assert.match(script, /移除账号/)
+  assert.match(script, /window\.confirm\(`确认从 Magpie 移除账号/)
+  assert.match(script, /call\('accounts\/remove', \{ id: account\.id, confirmed: true \}\)/)
+  assert.doesNotMatch(script, /暂未接入|placeholder for now/)
   assert.doesNotMatch(script, /function Form|type: 'password'|input\b/)
   assert.match(script, /WorkBuddy 国内版/)
   assert.match(script, /WorkBuddy 国际版/)

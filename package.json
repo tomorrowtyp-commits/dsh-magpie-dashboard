@@ -1,6 +1,6 @@
 {
   "name": "dsh-magpie-dashboard",
-  "version": "0.3.2-local.0",
+  "version": "0.3.3-local.0",
   "description": "Magpie-bound multi-account quota dashboard for DSH",
   "type": "module",
   "main": "lib/index.js",
